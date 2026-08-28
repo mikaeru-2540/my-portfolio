@@ -1,0 +1,526 @@
+/* ============================================================
+   Landing page — layout implemented from Figma (node 1:6890)
+   Frame 1440px · 80px gutters · 1280px content
+   ============================================================ */
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  background: var(--color-bg);
+  overflow-x: hidden;
+}
+
+.container {
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
+}
+
+/* ---------- Typography ---------- */
+.h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 64px;
+  line-height: 1.15;
+  letter-spacing: -1.28px;
+  color: var(--color-black);
+}
+
+.section-heading {
+  margin: 0;
+  font-weight: 600;
+  font-size: 48px;
+  line-height: 1.15;
+  letter-spacing: -0.96px;
+  color: var(--color-black);
+  max-width: 624px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-button);
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn--primary {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.btn--secondary {
+  background: var(--color-button-secondary);
+  color: var(--color-black);
+}
+
+.btn--sm {
+  font-size: 16px;
+  padding: 14px 24px;
+}
+
+.btn--md {
+  font-size: 24px;
+  padding: 12px 24px;
+}
+
+.btn--lg {
+  font-size: 24px;
+  padding: 20px 32px;
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  background: var(--color-bg);
+}
+
+.nav__inner {
+  height: 164px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__brand {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.nav__items {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-m);
+}
+
+.nav__items a {
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding-top: 48px;
+  padding-bottom: 56px;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  max-width: 844px;
+}
+
+.hero__title-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+}
+
+.hero__sub {
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--color-hero-sub);
+}
+
+.hero__image {
+  margin-top: 56px;
+  height: 640px;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.hero__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Generic section ---------- */
+.section {
+  padding-top: 144px;
+}
+
+.section .section-heading {
+  margin-bottom: 106px;
+}
+
+/* ---------- Card grids ---------- */
+.cards {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+}
+
+.card--wide {
+  gap: var(--spacing-sm);
+}
+
+.card__media {
+  width: 100%;
+  border-radius: var(--radius-m);
+  overflow: hidden;
+}
+
+.card__media--tall {
+  height: 405px;
+}
+
+.card__media--wide {
+  height: 341px;
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card--wide .card__copy {
+  gap: var(--spacing-xs);
+}
+
+.card__subheading {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--color-black);
+}
+
+.card__body {
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+/* ---------- Split section (text + bleeding image) ---------- */
+.split-section {
+  padding-top: 144px;
+}
+
+.split-section .section-heading {
+  margin-bottom: 106px;
+}
+
+.split {
+  display: flex;
+  align-items: flex-start;
+  padding-left: var(--page-gutter);
+}
+
+.split__content {
+  width: 516px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+.split__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+}
+
+.split__text-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.split__buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.split__media {
+  width: 704px;
+  height: 704px;
+  flex-shrink: 0;
+  margin-left: auto;
+  margin-top: -164px;
+  border-radius: var(--radius-m) 0 0 var(--radius-m);
+  overflow: hidden;
+}
+
+.split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Testimonials ---------- */
+.quote-card {
+  flex: 1 1 0;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-m);
+  padding: var(--spacing-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-l);
+}
+
+.quote-card__text {
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.5;
+  color: var(--color-black);
+}
+
+.quote-card__author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.quote-card__avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.quote-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.quote-card__name {
+  color: var(--color-black);
+}
+
+.quote-card__desc {
+  color: var(--color-muted);
+}
+
+/* ---------- CTA band ---------- */
+.cta {
+  margin-top: 144px;
+  background: var(--color-surface-alt);
+}
+
+.cta__inner {
+  min-height: 236px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-s);
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.cta__buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-s);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--color-bg);
+}
+
+.footer__inner {
+  min-height: 264px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-m);
+  border-top: 1px solid var(--color-border);
+}
+
+.footer__brand-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--spacing-m);
+}
+
+.footer__brand {
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.5;
+}
+
+.footer__social {
+  display: flex;
+  gap: var(--spacing-xs);
+}
+
+.footer__social-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-s);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer__social-btn img {
+  width: 24px;
+  height: 24px;
+}
+
+.footer__columns {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.footer__column {
+  width: 187px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-s);
+  text-align: right;
+}
+
+.footer__link {
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-footer-link);
+}
+
+.footer__link--topic {
+  color: var(--color-black);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 1200px) {
+  .split {
+    flex-direction: column;
+    padding-right: var(--page-gutter);
+    gap: var(--spacing-m);
+  }
+
+  .split__content {
+    width: 100%;
+  }
+
+  .split__media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-top: 0;
+    border-radius: var(--radius-m);
+  }
+}
+
+@media (max-width: 900px) {
+  .h1 {
+    font-size: 40px;
+    letter-spacing: -0.8px;
+  }
+
+  .section-heading {
+    font-size: 32px;
+    letter-spacing: -0.64px;
+  }
+
+  .section,
+  .split-section {
+    padding-top: 96px;
+  }
+
+  .section .section-heading,
+  .split-section .section-heading {
+    margin-bottom: 48px;
+  }
+
+  .cta {
+    margin-top: 96px;
+  }
+
+  .nav__inner {
+    height: 96px;
+  }
+
+  .nav__items {
+    gap: var(--spacing-s);
+  }
+
+  .cards {
+    flex-direction: column;
+  }
+
+  .card,
+  .quote-card {
+    width: 100%;
+  }
+
+  .card__media--tall,
+  .card__media--wide {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .card__subheading,
+  .card__body,
+  .quote-card__text,
+  .hero__sub {
+    font-size: 18px;
+  }
+
+  .btn--md,
+  .btn--lg {
+    font-size: 18px;
+    padding: 14px 24px;
+  }
+
+  .cta__inner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+  }
+
+  .footer__columns {
+    flex-wrap: wrap;
+    gap: var(--spacing-s);
+  }
+
+  .footer__column {
+    width: auto;
+    flex: 1 1 40%;
+    text-align: left;
+  }
+}
