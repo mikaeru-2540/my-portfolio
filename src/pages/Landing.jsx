@@ -138,7 +138,7 @@ export default function Landing() {
         ))}
         <p className="abs profile__bio" style={P([69, 1452, 1322], [24, 970, 342])}>
           Graphic designer with an architecture background{'  '}three years across fintech and tech,
-          designing for how people move and experience space.Great design isn't just how it looks
+          designing for how people move and experience space.Great design isn't just how it looks{' '}
           <br />— it's how it works for people. I'm here to take that next step into UX/UI.
         </p>
 

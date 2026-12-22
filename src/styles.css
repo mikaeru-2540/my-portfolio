@@ -7,7 +7,7 @@
   --surface: #f5f5f5;
   --pill: #f0f0f0;
   --gutter: 80px;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Itim', 'Inter', system-ui, sans-serif;
 }
 [data-theme='dark'] {
   --bg: #0b0b0f;
@@ -19,9 +19,10 @@
 }
 /* `html body` so it beats the older rules in index.css (loaded later) */
 html body {
+  font-synthesis: none; /* Itim has one weight: no fake bold */
   background: var(--bg);
   color: var(--fg);
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Itim', 'Inter', system-ui, sans-serif;
 }
 h1, h2, p, dl, dd { margin: 0; }
 .visually-hidden {
@@ -218,6 +219,7 @@ h1, h2, p, dl, dd { margin: 0; }
   .stat__value { font-size: calc(32 * var(--u)); line-height: 1.1; text-align: center; }
   .stat__label { font-size: calc(20 * var(--u)); line-height: 1.2; text-align: center; }
   .profile__bio { font-size: calc(19 * var(--u)); line-height: calc(29 * var(--u)); }
+  .profile__bio br { display: none; }
   .chip__text { left: calc(var(--mtx) * var(--u)); font-size: calc(18 * var(--u)); }
   .chip { background: #f7f7f7; backdrop-filter: none; }
   [data-theme='dark'] .chip { background: rgba(255, 255, 255, 0.06); border-color: rgba(255, 255, 255, 0.15); }
