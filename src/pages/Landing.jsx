@@ -1,13 +1,16 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import SplitSvg from '../components/SplitSvg'
+import { useIsMobile, useLandingMotion } from '../motion'
+import '../motion.css'
 import Shell from '../components/Shell'
 import { Link } from '../router'
 import { jobs } from '../data'
-import greetingD from '../assets/headings/greeting-d.svg'
-import greetingM from '../assets/headings/greeting-m.svg'
-import titleD from '../assets/headings/title-d.svg'
-import titleM from '../assets/headings/title-m.svg'
-import taglineD from '../assets/headings/tagline-d.svg'
-import taglineM from '../assets/headings/tagline-m.svg'
+import greetingD from '../assets/headings/greeting-d.svg?raw'
+import greetingM from '../assets/headings/greeting-m.svg?raw'
+import titleD from '../assets/headings/title-d.svg?raw'
+import titleM from '../assets/headings/title-m.svg?raw'
+import taglineD from '../assets/headings/tagline-d.svg?raw'
+import taglineM from '../assets/headings/tagline-m.svg?raw'
 import sky from '../assets/landing/sky.webp'
 import cloudBottom from '../assets/landing/cloud-bottom.webp'
 import cloudBottomM from '../assets/landing/cloud-bottom-m.webp'
@@ -37,7 +40,8 @@ const P = (d, m) => {
   const s = {}
   ;['x', 'y', 'w', 'h'].forEach((k, i) => {
     if (d && d[i] != null) s[`--d${k}`] = d[i]
-    if (m && m[i] != null) s[`--m${k}`] = m[i]
+    // mobile: everything under the bio sits one line (29) lower, as in the Figma frame
+    if (m && m[i] != null) s[`--m${k}`] = k === 'y' && m[i] >= 1100 ? m[i] + 29 : m[i]
   })
   return s
 }
@@ -51,10 +55,21 @@ const cardPos = [
 ]
 
 const stats = [
-  [470, 24, '000', 'project'],
-  [849, 140, '000', 'jobs'],
+  [470, 24, '011', 'project'],
+  [849, 140, '003', 'jobs'],
   [1227, 256, '000', 'money'],
 ]
+
+const bio = [
+  'Graphic designer with an architecture background  three years across fintech and tech, designing for how people move and experience space.Great design isn\'t just how it looks ',
+  '— it\'s how it works for people. I\'m here to take that next step into UX/UI.',
+]
+const words = (text) =>
+  text.trim().split(' ').map((w, i) => (
+    <span key={i}>
+      <span className="word">{w}</span>{' '}
+    </span>
+  ))
 
 const reviewPos = [
   { d: [224, 2599], m: [24, 1858], name: [285, 2596], mname: [85, 1859], desc: [285, 2622], mdesc: [85, 1882], q: [401, 2596], mq: [24, 1911] },
@@ -62,6 +77,10 @@ const reviewPos = [
 ]
 
 export default function Landing() {
+  const root = useRef(null)
+  const mobile = useIsMobile()
+  useLandingMotion(root)
+
   // Menu "Work" from another page sets this flag, then lands here
   useEffect(() => {
     let flag = null
@@ -86,60 +105,57 @@ export default function Landing() {
 
   return (
     <Shell className="page--landing">
+      <div ref={root}>
       <div className="stage">
         {/* dark body background (starts under the hero) */}
         <div className="stage__dark" />
 
+        <div className="hero-layer">
         {/* Hero: 1440 x 1072 (desktop), 390 x 600 (mobile) */}
         <img className="abs hero__bg theme-light" style={P([0, 0, 1440, 1072], [0, 0, 390, 600])} src={sky} alt="" />
         <img className="abs hero__bg theme-dark" style={P([0, 0, 1440, 1072], [0, 0, 390, 600])} src={night} alt="" />
-        <img className="abs theme-light" style={P([69, 75, 263, 256], [4, 64, 150, 146])} src={sunM} alt="" />
-        <img className="abs theme-dark" style={P([80, 86, 228, 228], [22, 77, 116, 116])} src={moon} alt="" />
+        <img className="abs theme-light hero__sun" style={P([69, 75, 263, 256], [4, 64, 150, 146])} src={sunM} alt="" />
+        <img className="abs theme-dark" style={P([75, 75, 253, 253], [7.5, 64, 144, 144])} src={moon} alt="" />
         <img className="abs cloud" style={P([128, 266, 478, 98], [40, 170, 220, 45])} src={cloudLeft} alt="" />
         <img className="abs cloud" style={P([1108, 284, 251, 80], [250, 120, 130, 41])} src={cloudRight} alt="" />
         <img className="abs cloud hide-m" style={P([992, 712, 353, 64])} src={cloudTagline} alt="" />
-        <img className="abs theme-light" style={P([537, 421, 189, 253], [269, 256, 97, 130])} src={dogM} alt="" />
-        <img className="abs theme-dark" style={P([531, 316, 208, 367], [253, 196, 114, 202])} src={cat} alt="" />
-        <img className="abs theme-light hide-m" style={P([0, 810, 1440, 262])} src={cloudBottom} alt="" />
-        <img className="abs theme-light only-m-block" style={P([0,0,0,0],[0, 480, 390, 120])} src={cloudBottomM} alt="" />
+        <img className="abs theme-light hero__pet" style={P([537, 421, 189, 253], [269, 256, 97, 130])} src={dogM} alt="" />
+        <img className="abs theme-dark hero__pet" style={P([531, 316, 208, 367], [253, 196, 114, 202])} src={cat} alt="" />
 
         {/* Hero headings are outlined SVG from Figma: the licensed font must not be shipped to the web */}
         <p className="abs hero__text hero__hi" style={P([105.35, 448.84, 391, 50], [25.04, 270.32, 217, 28])}>
-          <picture>
-            <source media="(max-width: 900px)" srcSet={greetingM} />
-            <img src={greetingD} alt="Hi hello I’m Shom." />
-          </picture>
+          <SplitSvg svg={mobile ? greetingM : greetingD} label="Hi hello I’m Shom." delay={100} />
         </p>
         <h1 className="abs hero__text hero__multi" style={P([98.64, 510.5, 394, 159], [22.84, 303.43, 202, 82])}>
-          <picture>
-            <source media="(max-width: 900px)" srcSet={titleM} />
-            <img src={titleD} alt="Multi" />
-          </picture>
+          <SplitSvg svg={mobile ? titleM : titleD} label="Multi" delay={500} />
         </h1>
         <p className="abs hero__text hero__skilled" style={P([744.19, 481.38, 631, 214], [15.99, 391.67, 361, 33])}>
-          <picture>
-            <source media="(max-width: 900px)" srcSet={taglineM} />
-            <img src={taglineD} alt="Skilled by trade, UX/UI by growth" />
-          </picture>
+          <SplitSvg svg={mobile ? taglineM : taglineD} label="Skilled by trade, UX/UI by growth" delay={800} />
         </p>
+        <span className="tag tag--a">UX/UI</span>
+        <span className="tag tag--b">Graphic design</span>
+        </div>
+        <div className="sheet" />
+        <img className="abs sheet-cloud theme-light hide-m" style={P([0, 810, 1440, 262])} src={cloudBottom} alt="" />
+        <img className="abs sheet-cloud theme-light only-m-block" style={P([0,0,0,0],[0, 480, 390, 120])} src={cloudBottomM} alt="" />
 
         {/* Profile */}
-        <img className="abs profile__photo" style={P([73, 1128, 295, 282], [105, 624, 180, 172])} src={profilePhoto} alt="" />
-        <p className="abs profile__name" style={P([470, 1151], [24, 812, 342, 67])}>
+        <img data-reveal className="abs profile__photo" style={P([73, 1128, 295, 282], [105, 624, 180, 172])} src={profilePhoto} alt="" />
+        <p data-reveal className="abs profile__name" style={P([470, 1151], [24, 812, 342, 67])}>
           <span className="profile__first">Shom</span>
           <span className="profile__gap">{'  '}</span>
           <span className="profile__last">Natchanon Phoemphian</span>
         </p>
-        {stats.map(([x, mx, v, label]) => (
+        {stats.map(([x, mx, v, label], i) => (
           <div key={label}>
-            <p className="abs stat__value" style={P([x, 1247], [mx, 895, 110])}>{v}</p>
-            <p className="abs stat__label" style={P([x, 1327], [mx, 930, 110])}>{label}</p>
+            <p data-reveal className="abs stat__value" style={{ ...P([x, 1247], [mx, 895, 110]), '--delay': `${i * 120}ms` }}>{v}</p>
+            <p data-reveal className="abs stat__label" style={{ ...P([x, 1327], [mx, 930, 110]), '--delay': `${i * 120}ms` }}>{label}</p>
           </div>
         ))}
         <p className="abs profile__bio" style={P([69, 1452, 1322], [24, 970, 342])}>
-          Graphic designer with an architecture background{'  '}three years across fintech and tech,
-          designing for how people move and experience space.Great design isn't just how it looks{' '}
-          <br />— it's how it works for people. I'm here to take that next step into UX/UI.
+          {words(bio[0])}
+          <br />
+          {words(bio[1])}
         </p>
 
         {/* Contact chips */}
@@ -159,17 +175,18 @@ export default function Landing() {
           <span className="chip__pill hide-m" style={{ '--pl': 72, '--pw': 127 }} />
           <span className="chip__text" style={{ '--tx': 87, '--mtx': 66 }}>pet owner</span>
         </div>
-        <img className="abs" style={P([796, 1609, 66, 69], [37.5, 1297.3, 48, 49.5])} src={starIcon} alt="" />
+        <img className="abs" style={P([796, 1609, 66, 69], [44.5, 1304.5, 34, 35])} src={starIcon} alt="" />
 
         {/* Gallery */}
         <h2 className="visually-hidden" id="work-title">Work</h2>
         <div className="abs" id="work" style={P([0, 1716, 1440, 784], [0, 1372, 390, 350])} />
         {jobs.slice(0, 4).map((job, i) => (
           <Link
+            data-reveal
             to={`/work/${job.slug}`}
             className="abs card"
             key={job.slug}
-            style={P(cardPos[i][0], cardPos[i][1])}
+            style={{ ...P(cardPos[i][0], cardPos[i][1]), '--delay': `${(i % 3) * 140}ms` }}
             aria-label={job.name}
           >
             <img src={cards[i]} alt="" />
@@ -180,12 +197,20 @@ export default function Landing() {
         <img className="abs" style={P([59, 2556, 130, 130], [24, 1762, 72, 72])} src={bubble} alt="" />
         {reviewPos.map((r, i) => (
           <div key={i}>
-            <img className="abs review__avatar" style={P([...r.d, 45, 45], [...r.m, 45, 45])} src={avatar} alt="" />
-            <p className="abs review__name" style={P(r.name, r.mname)}>Name</p>
-            <p className="abs review__desc" style={P(r.desc, r.mdesc)}>Description</p>
-            <p className="abs review__quote" style={P([...r.q, 341], [...r.mq, 342])}>“A terrific piece of praise”</p>
+            <img data-reveal className="abs review__avatar" style={P([...r.d, 45, 45], [...r.m, 45, 45])} src={avatar} alt="" />
+            <p data-reveal className="abs review__name" style={P(r.name, r.mname)}>Name</p>
+            <p data-reveal className="abs review__desc" style={P(r.desc, r.mdesc)}>Description</p>
+            <p data-reveal className="abs review__quote" style={P([...r.q, 341], [...r.mq, 342])}>“A terrific piece of praise”</p>
           </div>
         ))}
+      </div>
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee__track">
+          {[0, 1].map((n) => (
+            <span key={n}>Graphic Design ✦ UX/UI ✦ Branding ✦ Architecture ✦</span>
+          ))}
+        </div>
+      </div>
       </div>
     </Shell>
   )

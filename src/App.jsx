@@ -29,10 +29,20 @@ function Routes() {
   return <NotFound />
 }
 
+// each new path mounts a fresh wrapper, so the page fades in
+function FadeRoutes() {
+  const path = useRoute()
+  return (
+    <div className="route" key={path}>
+      <Routes />
+    </div>
+  )
+}
+
 export default function App() {
   return (
     <ThemeProvider>
-      <Routes />
+      <FadeRoutes />
     </ThemeProvider>
   )
 }
