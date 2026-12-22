@@ -5,6 +5,7 @@ import NotFound from './NotFound'
 import { bitkubGroups } from '../bitkubImages'
 import { architectureGroups } from '../architectureImages'
 import { agencyGroups } from '../agencyImages'
+import { realmeShopGroups, realmePosmGroups } from '../realmeImages'
 import Viewer from '../components/Viewer'
 
 const IMAGE_SLOTS = 7 // placeholder boxes until real images are added
@@ -21,11 +22,13 @@ export default function Project({ jobSlug, projectSlug }) {
     'bitkub/post-ad-artwork': bitkubGroups,
     'other/architecture-design': architectureGroups,
     'other/agency-artwork': agencyGroups,
+    'realme/brandshop-sis-design': realmeShopGroups,
+    'realme/posm': realmePosmGroups,
   }
   const groups = realImages[`${jobSlug}/${projectSlug}`] ?? null
 
   // Drawings and boards with small text can be opened full screen
-  const canZoom = ['other/architecture-design', 'other/agency-artwork'].includes(`${jobSlug}/${projectSlug}`)
+  const canZoom = ['other/architecture-design', 'other/agency-artwork', 'realme/brandshop-sis-design'].includes(`${jobSlug}/${projectSlug}`)
   const pages = canZoom ? groups.flat() : []
 
   const info = [
@@ -65,7 +68,7 @@ export default function Project({ jobSlug, projectSlug }) {
                       src={img.src}
                       width={img.w}
                       height={img.h}
-                      style={{ flex: g.length === 2 ? `${img.w / img.h} 1 0` : '1 1 0', '--ar': img.w / img.h }}
+                      style={{ flex: g.length > 1 ? `${img.w / img.h} 1 0` : '1 1 0', '--ar': img.w / img.h }}
                       loading="lazy"
                       decoding="async"
                       alt=""
