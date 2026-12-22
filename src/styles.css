@@ -154,10 +154,7 @@ h1, h2, p, dl, dd { margin: 0; }
   background: url('./assets/landing/dark-tile.webp') 0 0 / calc(675 * var(--u)) calc(675 * var(--u)) repeat; }
 [data-theme='dark'] .stage__dark { display: block; }
 
-.hero__hi, .hero__skilled { display: flex; flex-direction: column; justify-content: center; }
-.hero__hi { font-size: calc(65 * var(--u)); line-height: 1; color: #fff; white-space: nowrap; }
-.hero__multi { display: flex; align-items: center; font-size: calc(250 * var(--u)); line-height: 1.5; font-weight: 400; color: #fff; white-space: nowrap; }
-.hero__skilled { font-size: calc(110 * var(--u)); line-height: 1; color: #fff; white-space: nowrap; }
+.hero__text picture, .hero__text img { display: block; width: 100%; height: 100%; }
 
 .stage img.profile__photo { border-radius: 50%; object-fit: cover; }
 .profile__name { white-space: nowrap; color: var(--ink, #0a0f14); }
@@ -214,9 +211,6 @@ h1, h2, p, dl, dd { margin: 0; }
   .menu__tools { right: calc(16 * var(--u)); top: calc(18 * var(--u)); gap: calc(12 * var(--u)); }
   .menu__icon { --ic: calc(44 * var(--u)); }
 
-  .hero__hi { font-size: calc(36 * var(--u)); line-height: 1.2; }
-  .hero__multi { font-size: calc(128 * var(--u)); line-height: 1.1; }
-  .hero__skilled { font-size: calc(32 * var(--u)); line-height: 1.15; display: block; }
   .profile__name { text-align: center; white-space: normal; }
   .profile__first { display: block; font-size: calc(40 * var(--u)); line-height: 1; }
   .profile__gap { display: none; }
@@ -241,8 +235,8 @@ h1, h2, p, dl, dd { margin: 0; }
 
 /* Mobile: fine-tuning to the Figma mobile frames */
 @media (max-width: 900px) {
-  [data-theme='dark'] .hero__multi { left: calc(21 * var(--u)); }
-  [data-theme='dark'] .hero__skilled { top: calc(396 * var(--u)); left: calc(24 * var(--u)); }
+  [data-theme='dark'] .hero__multi { margin-left: calc(2 * var(--u)); }
+  [data-theme='dark'] .hero__skilled { margin: calc(11 * var(--u)) 0 0 calc(5 * var(--u)); }
   .profile__name { margin-top: calc(2 * var(--u)); }
   .profile__last { position: relative; top: calc(-1 * var(--u)); }
   .stat__value { margin-top: calc(1 * var(--u)); }

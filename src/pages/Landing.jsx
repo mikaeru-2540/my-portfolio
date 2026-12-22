@@ -2,6 +2,12 @@ import { useEffect } from 'react'
 import Shell from '../components/Shell'
 import { Link } from '../router'
 import { jobs } from '../data'
+import greetingD from '../assets/headings/greeting-d.svg'
+import greetingM from '../assets/headings/greeting-m.svg'
+import titleD from '../assets/headings/title-d.svg'
+import titleM from '../assets/headings/title-m.svg'
+import taglineD from '../assets/headings/tagline-d.svg'
+import taglineM from '../assets/headings/tagline-m.svg'
 import sky from '../assets/landing/sky.webp'
 import cloudBottom from '../assets/landing/cloud-bottom.webp'
 import cloudBottomM from '../assets/landing/cloud-bottom-m.webp'
@@ -97,12 +103,24 @@ export default function Landing() {
         <img className="abs theme-light hide-m" style={P([0, 810, 1440, 262])} src={cloudBottom} alt="" />
         <img className="abs theme-light only-m-block" style={P([0,0,0,0],[0, 480, 390, 120])} src={cloudBottomM} alt="" />
 
-        <p className="abs hero__hi" style={P([102, 444, 397, 61], [24, 263, 342, 43])}>Hi hello l’m Shom.</p>
-        <h1 className="abs hero__multi" style={P([91, 387, 408, 375], [19, 266, 240, 141])}>Multi</h1>
-        <p className="abs hero__skilled" style={P([741, 418, 681, 301], [19, 385, 366, 37])}>
-          Skilled by trade
-          <br className="only-d" />
-          UX/UI by growth
+        {/* Hero headings are outlined SVG from Figma: the licensed font must not be shipped to the web */}
+        <p className="abs hero__text hero__hi" style={P([105.35, 448.84, 391, 50], [25.04, 270.32, 217, 28])}>
+          <picture>
+            <source media="(max-width: 900px)" srcSet={greetingM} />
+            <img src={greetingD} alt="Hi hello I’m Shom." />
+          </picture>
+        </p>
+        <h1 className="abs hero__text hero__multi" style={P([98.64, 510.5, 394, 159], [22.84, 303.43, 202, 82])}>
+          <picture>
+            <source media="(max-width: 900px)" srcSet={titleM} />
+            <img src={titleD} alt="Multi" />
+          </picture>
+        </h1>
+        <p className="abs hero__text hero__skilled" style={P([744.19, 481.38, 631, 214], [15.99, 391.67, 361, 33])}>
+          <picture>
+            <source media="(max-width: 900px)" srcSet={taglineM} />
+            <img src={taglineD} alt="Skilled by trade, UX/UI by growth" />
+          </picture>
         </p>
 
         {/* Profile */}
