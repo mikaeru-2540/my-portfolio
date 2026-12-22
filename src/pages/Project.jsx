@@ -63,7 +63,7 @@ export default function Project({ jobSlug, projectSlug }) {
                       src={img.src}
                       width={img.w}
                       height={img.h}
-                      style={{ flex: g.length === 2 ? `${img.w / img.h} 1 0` : '1 1 0' }}
+                      style={{ flex: g.length === 2 ? `${img.w / img.h} 1 0` : '1 1 0', '--ar': img.w / img.h }}
                       loading="lazy"
                       decoding="async"
                       alt=""

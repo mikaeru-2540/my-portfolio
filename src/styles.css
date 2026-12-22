@@ -275,3 +275,30 @@ h1, h2, p, dl, dd { margin: 0; }
   .route { animation: route-in 0.4s ease-out; }
 }
 @keyframes route-in { from { opacity: 0; } }
+
+/* ===== Project pages on desktop screens (mobile layout is unchanged) ===== */
+@media (min-width: 901px) {
+  [data-theme='dark'] { color-scheme: dark; }
+  .project { grid-template-rows: minmax(0, 1fr); }
+  .project__info { min-height: 0; overflow-y: auto; }
+}
+@media (min-width: 1440px) {
+  .project { grid-template-columns: 537px minmax(0, 1fr); }
+  .project__group, .project__image { width: 100%; max-width: 1170px; margin-inline: auto; }
+}
+@media (min-width: 1800px) {
+  /* Two columns for projects with full-screen pages (Architecture design) */
+  .project__images:has(.project__open) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1170px));
+    justify-content: center; align-content: start;
+  }
+  /* Other projects with pictures (Bitkub): equal-height rows across the full width */
+  .project__images:not(:has(.project__open)):has(.project__pic) {
+    flex-direction: row; flex-wrap: wrap; align-content: flex-start;
+  }
+  .project__images:not(:has(.project__open)) .project__group:has(.project__pic) { display: contents; }
+  .project__images:not(:has(.project__open)) .project__pic {
+    flex: var(--ar) 1 calc(var(--ar) * 380px) !important; width: 0; align-self: flex-start;
+  }
+  .project__images:not(:has(.project__open)):has(.project__pic)::after { content: ''; flex: 1000 1 0; }
+}
