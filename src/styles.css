@@ -59,7 +59,7 @@ h1, h2, p, dl, dd { margin: 0; }
 
 /* Project detail */
 .project {
-  display: grid; grid-template-columns: 1fr 831px; gap: 24px;
+  display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 831px); gap: 24px;
   height: 100vh; padding: 24px; overflow: hidden;
 }
 .project__info { padding: 48px 24px; }
