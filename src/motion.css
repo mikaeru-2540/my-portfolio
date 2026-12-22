@@ -3,7 +3,9 @@
 
 /* layers: the hero stays put, everything after it slides over */
 .stage > .abs, .stage > div > .abs { z-index: 3; }
-.stage > .hero-layer { position: absolute; inset: 0 0 auto 0; height: calc(1072 * var(--u)); z-index: 0; overflow: hidden; }
+/* the hero is pinned by CSS sticky (no JS), for as long as its own height; the track sets that distance */
+.stage > .hero-track { position: absolute; inset: 0 0 auto 0; height: calc(2 * 1072 * var(--u)); z-index: 0; }
+.hero-layer { position: relative; height: calc(1072 * var(--u)); overflow: hidden; }
 .hero-layer > .abs { z-index: auto; }
 .stage > .stage__dark { z-index: 1; border-radius: calc(48 * var(--u)) calc(48 * var(--u)) 0 0; box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.5); }
 .stage > .sheet { position: absolute; left: 0; right: 0; bottom: 0; top: calc(1070 * var(--u)); background: var(--bg); z-index: 1; }
@@ -31,7 +33,7 @@
 .stage .card img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .stage .card:hover img { transform: scale(1.07); }
 
-.motion .hero-layer { transform: translateY(var(--sy, 0px)); }
+.motion .hero-layer { position: sticky; top: 0; }
 .motion .letter { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; animation: letter 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) forwards; }
 @keyframes letter { from { opacity: 0; transform: translateY(45%) scale(0.6); } to { opacity: 1; transform: none; } }
 .motion .tag { animation: bob 3.2s ease-in-out infinite alternate; }
@@ -51,7 +53,8 @@
 .motion .word--on { opacity: 1; }
 
 @media (max-width: 900px) {
-  .stage > .hero-layer { height: calc(600 * var(--u)); overflow: visible; }
+  .stage > .hero-track { height: calc(2 * 600 * var(--u)); }
+  .hero-layer { height: calc(600 * var(--u)); overflow: visible; }
   .stage > .sheet { top: calc(598 * var(--u)); left: calc(50% - 50vw); width: 100vw; }
   .tag, .marquee { display: none; } /* not in the mobile frame */
 }

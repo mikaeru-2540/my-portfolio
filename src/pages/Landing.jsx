@@ -110,6 +110,7 @@ export default function Landing() {
         {/* dark body background (starts under the hero) */}
         <div className="stage__dark" />
 
+        <div className="hero-track">
         <div className="hero-layer">
         {/* Hero: 1440 x 1072 (desktop), 390 x 600 (mobile) */}
         <img className="abs hero__bg theme-light" style={P([0, 0, 1440, 1072], [0, 0, 390, 600])} src={sky} alt="" />
@@ -134,6 +135,7 @@ export default function Landing() {
         </p>
         <span className="tag tag--a">UX/UI</span>
         <span className="tag tag--b">Graphic design</span>
+        </div>
         </div>
         <div className="sheet" />
         <img className="abs sheet-cloud theme-light hide-m" style={P([0, 810, 1440, 262])} src={cloudBottom} alt="" />

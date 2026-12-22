@@ -158,7 +158,7 @@ h1, h2, p, dl, dd { margin: 0; }
 .page:not(.page--landing) .menu { background: var(--bg); }
 .page:not(.page--landing) .menu__pill { background: var(--pill); border-color: var(--line); }
 
-.stage { position: relative; width: 100%; height: calc(2780 * var(--u)); overflow: hidden; }
+.stage { position: relative; width: 100%; height: calc(2780 * var(--u)); overflow: clip; }
 .abs {
   position: absolute; display: block; max-width: none; margin: 0;
   left: calc(var(--dx) * var(--u)); top: calc(var(--dy) * var(--u));

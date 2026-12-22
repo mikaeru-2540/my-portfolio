@@ -20,23 +20,30 @@ export function useLandingMotion(ref) {
     if (!root || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
     root.classList.add('motion')
 
-    const lenis = new Lenis({ lerp: 0.09 })
+    // Touch devices keep native scrolling: any per-frame JS there shows up as stutter
+    const lenis = window.matchMedia('(pointer: coarse)').matches ? null : new Lenis({ lerp: 0.09 })
+    let frame
+    const raf = (time) => {
+      lenis.raf(time)
+      frame = requestAnimationFrame(raf)
+    }
+    if (lenis) frame = requestAnimationFrame(raf)
+
     const words = root.querySelectorAll('.word')
     const bio = root.querySelector('.profile__bio')
-    let frame
-    const tick = (time) => {
-      lenis.raf(time)
-      const hero = root.querySelector('.hero-layer')?.offsetHeight ?? 0
-      root.style.setProperty('--sy', `${Math.min(window.scrollY, hero)}px`)
-      if (bio) {
-        const top = bio.getBoundingClientRect().top
-        const vh = window.innerHeight
-        const done = Math.min(1, Math.max(0, (vh * 0.95 - top) / (vh * 0.45)))
-        words.forEach((w, i) => w.classList.toggle('word--on', i < done * words.length))
-      }
-      frame = requestAnimationFrame(tick)
+    let lit = 0
+    const onScroll = () => {
+      if (!bio) return
+      const vh = window.innerHeight
+      const done = Math.min(1, Math.max(0, (vh * 0.95 - bio.getBoundingClientRect().top) / (vh * 0.45)))
+      const next = Math.ceil(done * words.length)
+      if (next === lit) return
+      lit = next
+      words.forEach((w, i) => w.classList.toggle('word--on', i < next))
     }
-    frame = requestAnimationFrame(tick)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    onScroll()
 
     const io = new IntersectionObserver(
       (entries) =>
@@ -51,8 +58,10 @@ export function useLandingMotion(ref) {
 
     return () => {
       cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
       io.disconnect()
-      lenis.destroy()
+      lenis?.destroy()
       root.classList.remove('motion')
     }
   }, [ref])
