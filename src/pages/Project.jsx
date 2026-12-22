@@ -3,18 +3,28 @@ import { Link } from '../router'
 import { findProject, findJob } from '../data'
 import NotFound from './NotFound'
 import { bitkubGroups } from '../bitkubImages'
+import { architectureGroups } from '../architectureImages'
+import Viewer from '../components/Viewer'
 
 const IMAGE_SLOTS = 7 // placeholder boxes until real images are added
 
 export default function Project({ jobSlug, projectSlug }) {
   const [infoOpen, setInfoOpen] = useState(false)
+  const [viewing, setViewing] = useState(null) // index of the full-screen image
   const job = findJob(jobSlug)
   const project = findProject(jobSlug, projectSlug)
   if (!job || !project) return <NotFound />
 
-  // Only Bitkub / Post/Ad artwork has real images so far
-  const groups =
-    jobSlug === 'bitkub' && projectSlug === 'post-ad-artwork' ? bitkubGroups : null
+  // Projects that have real images so far
+  const realImages = {
+    'bitkub/post-ad-artwork': bitkubGroups,
+    'other/architecture-design': architectureGroups,
+  }
+  const groups = realImages[`${jobSlug}/${projectSlug}`] ?? null
+
+  // Drawings and boards with small text can be opened full screen
+  const canZoom = `${jobSlug}/${projectSlug}` === 'other/architecture-design'
+  const pages = canZoom ? groups.flat() : []
 
   const info = [
     ['INFO', project.description],
@@ -45,19 +55,34 @@ export default function Project({ jobSlug, projectSlug }) {
         {groups
           ? groups.map((g, gi) => (
               <div className="project__group" key={gi}>
-                {g.map((img) => (
-                  <img
-                    className="project__pic"
-                    key={img.n}
-                    src={img.src}
-                    width={img.w}
-                    height={img.h}
-                    style={{ flex: g.length === 2 ? `${img.w / img.h} 1 0` : '1 1 0' }}
-                    loading="lazy"
-                    decoding="async"
-                    alt=""
-                  />
-                ))}
+                {g.map((img) => {
+                  const pic = (
+                    <img
+                      className="project__pic"
+                      key={img.n}
+                      src={img.src}
+                      width={img.w}
+                      height={img.h}
+                      style={{ flex: g.length === 2 ? `${img.w / img.h} 1 0` : '1 1 0' }}
+                      loading="lazy"
+                      decoding="async"
+                      alt=""
+                    />
+                  )
+                  return canZoom ? (
+                    <button
+                      type="button"
+                      className="project__open"
+                      key={img.n}
+                      onClick={() => setViewing(pages.indexOf(img))}
+                      aria-label={`Open page ${pages.indexOf(img) + 1} full screen`}
+                    >
+                      {pic}
+                    </button>
+                  ) : (
+                    pic
+                  )
+                })}
               </div>
             ))
           : Array.from({ length: IMAGE_SLOTS }, (_, i) => (
@@ -76,6 +101,10 @@ export default function Project({ jobSlug, projectSlug }) {
       <Link to={`/work/${job.slug}`} className="project__x" aria-label="Back to job">
         ×
       </Link>
+
+      {viewing !== null && (
+        <Viewer images={pages} index={viewing} onChange={setViewing} onClose={() => setViewing(null)} />
+      )}
     </div>
   )
 }
