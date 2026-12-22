@@ -4,6 +4,7 @@ import { findProject, findJob } from '../data'
 import NotFound from './NotFound'
 import { bitkubGroups } from '../bitkubImages'
 import { architectureGroups } from '../architectureImages'
+import { agencyGroups } from '../agencyImages'
 import Viewer from '../components/Viewer'
 
 const IMAGE_SLOTS = 7 // placeholder boxes until real images are added
@@ -19,11 +20,12 @@ export default function Project({ jobSlug, projectSlug }) {
   const realImages = {
     'bitkub/post-ad-artwork': bitkubGroups,
     'other/architecture-design': architectureGroups,
+    'other/agency-artwork': agencyGroups,
   }
   const groups = realImages[`${jobSlug}/${projectSlug}`] ?? null
 
   // Drawings and boards with small text can be opened full screen
-  const canZoom = `${jobSlug}/${projectSlug}` === 'other/architecture-design'
+  const canZoom = ['other/architecture-design', 'other/agency-artwork'].includes(`${jobSlug}/${projectSlug}`)
   const pages = canZoom ? groups.flat() : []
 
   const info = [
