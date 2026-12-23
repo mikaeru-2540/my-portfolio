@@ -195,6 +195,9 @@ h1, h2, p, dl, dd { margin: 0; }
 
 .card { overflow: hidden; border-radius: calc(12 * var(--u)); }
 .card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Light mode: the covers have white backgrounds, so tint them to stand apart from the page */
+:root:not([data-theme='dark']) .card { background: #f2f2f4; }
+:root:not([data-theme='dark']) .card img { mix-blend-mode: multiply; }
 
 .review__avatar { border-radius: 50%; object-fit: cover !important; }
 .review__name, .review__desc { font-size: calc(16 * var(--u)); line-height: calc(24 * var(--u)); color: var(--ink, #000); }
