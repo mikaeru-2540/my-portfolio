@@ -61,7 +61,7 @@ const stats = [
 ]
 
 const bio = [
-  'Graphic designer with an architecture background  three years across fintech and tech, designing for how people move and experience space.Great design isn\'t just how it looks ',
+  'Graphic designer with an architecture background — three years across fintech and tech, designing for how people move and experience space. Great design isn\'t just how it looks ',
   '— it\'s how it works for people. I\'m here to take that next step into UX/UI.',
 ]
 const words = (text) =>
