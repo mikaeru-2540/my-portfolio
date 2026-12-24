@@ -21,7 +21,7 @@ export function useLandingMotion(ref) {
     root.classList.add('motion')
 
     // Touch devices keep native scrolling: any per-frame JS there shows up as stutter
-    const lenis = window.matchMedia('(pointer: coarse)').matches ? null : new Lenis({ lerp: 0.09 })
+    const lenis = window.matchMedia('(pointer: coarse)').matches || document.documentElement.classList.contains('lite') ? null : new Lenis({ lerp: 0.09 })
     let frame
     const raf = (time) => {
       lenis.raf(time)

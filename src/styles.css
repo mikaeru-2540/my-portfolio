@@ -305,3 +305,5 @@ h1, h2, p, dl, dd { margin: 0; }
   }
   .project__images:not(:has(.project__open)):has(.project__pic)::after { content: ''; flex: 1000 1 0; }
 }
+/* theme switch: no default cross-fade, the circle is animated in theme.jsx */
+/* theme switch: the browser's own cross-fade (see theme.jsx) */

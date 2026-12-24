@@ -58,3 +58,7 @@
   .stage > .sheet { top: calc(598 * var(--u)); left: calc(50% - 50vw); width: 100vw; }
   .tag, .marquee { display: none; } /* not in the mobile frame */
 }
+
+html.lite * { backdrop-filter: none !important; }
+.lite .motion .tag, .lite .motion .cloud, .lite .motion .marquee__track { animation: none; }
+.lite .motion .hero__pet { animation: peek 1.1s 0.5s both; }
