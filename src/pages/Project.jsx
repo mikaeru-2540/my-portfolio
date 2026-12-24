@@ -6,6 +6,7 @@ import { bitkubGroups } from '../bitkubImages'
 import { architectureGroups } from '../architectureImages'
 import { agencyGroups } from '../agencyImages'
 import { realmeShopGroups, realmePosmGroups } from '../realmeImages'
+import { nestiflyCiGroups } from '../nestiflyImages'
 import Viewer from '../components/Viewer'
 
 const IMAGE_SLOTS = 7 // placeholder boxes until real images are added
@@ -24,11 +25,17 @@ export default function Project({ jobSlug, projectSlug }) {
     'other/agency-artwork': agencyGroups,
     'realme/brandshop-sis-design': realmeShopGroups,
     'realme/posm': realmePosmGroups,
+    'nestifly/ci-branding': nestiflyCiGroups,
   }
   const groups = realImages[`${jobSlug}/${projectSlug}`] ?? null
 
   // Drawings and boards with small text can be opened full screen
-  const canZoom = ['other/architecture-design', 'other/agency-artwork', 'realme/brandshop-sis-design'].includes(`${jobSlug}/${projectSlug}`)
+  const canZoom = [
+    'other/architecture-design',
+    'other/agency-artwork',
+    'realme/brandshop-sis-design',
+    'nestifly/ci-branding',
+  ].includes(`${jobSlug}/${projectSlug}`)
   const pages = canZoom ? groups.flat() : []
 
   const info = [
